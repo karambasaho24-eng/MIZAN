@@ -11,7 +11,7 @@ export default async function TableauDeBordCandidat() {
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("full_name, account_type")
+    .select("first_name, account_type")
     .eq("id", user.id)
     .single();
 
@@ -29,7 +29,7 @@ export default async function TableauDeBordCandidat() {
       </header>
       <div className="max-w-5xl mx-auto px-6 py-12">
         <h1 className="text-2xl font-semibold text-stone-900">
-          Bonjour {profile?.full_name || ""} 👋
+          Bonjour {profile?.first_name || ""} 👋
         </h1>
         <p className="text-stone-500 mt-1">
           Espace candidat — compte : {profile?.account_type}

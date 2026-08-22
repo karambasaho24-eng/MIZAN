@@ -4,6 +4,8 @@ import { NextResponse, type NextRequest } from "next/server";
 const CANDIDAT_PREFIX = "/candidat";
 const ENTREPRISE_PREFIX = "/entreprise";
 const AUTH_PREFIXES = ["/connexion", "/inscription"];
+// Accessible même pour un utilisateur en session de récupération de mot de passe
+const RESET_PREFIX = "/reinitialiser-mot-de-passe";
 
 export async function updateSession(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -67,7 +69,7 @@ export async function updateSession(request: NextRequest) {
   }
 
   // Connecté -> pas besoin de revoir les pages de connexion/inscription
-  if (user && isAuthPage) {
+  if (user && isAuthPage && !path.startsWith(RESET_PREFIX)) {
     const url = request.nextUrl.clone();
     url.pathname = "/redirection";
     return NextResponse.redirect(url);
