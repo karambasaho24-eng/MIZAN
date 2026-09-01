@@ -60,7 +60,7 @@ export async function inscription(formData: FormData) {
 
   const supabase = await createClient();
 
-  const { error } = await supabase.auth.signUp({
+  const { data, error } = await supabase.auth.signUp({
     email,
     password,
     options: {
@@ -76,6 +76,12 @@ export async function inscription(formData: FormData) {
   if (error) {
     params.set("erreur", traduireErreur(error.message));
     redirect(`/inscription?${params.toString()}`);
+  }
+
+  // Si la confirmation par e-mail est activée sur le projet Supabase,
+  // aucune session n'est créée tant que le lien n'est pas cliqué.
+  if (!data.session) {
+    redirect("/inscription/verifiez-vos-emails");
   }
 
   redirect("/redirection");

@@ -67,7 +67,7 @@ export function FormulaireInscription({
       {erreurServeur && (
         <p
           role="alert"
-          className="text-sm text-red-600 bg-red-50 border border-red-100 rounded-lg px-3 py-2"
+          className="text-sm text-red-600 bg-red-50 border border-red-100 rounded-xl px-3 py-2"
         >
           {erreurServeur}
         </p>
@@ -76,7 +76,7 @@ export function FormulaireInscription({
       {type === "candidat" ? (
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label htmlFor="first_name" className="block text-sm font-medium text-stone-700 mb-1">
+            <label htmlFor="first_name" className="block text-sm font-medium text-mizan-ink mb-1">
               Prénom
             </label>
             <input
@@ -86,8 +86,8 @@ export function FormulaireInscription({
               value={firstName}
               onChange={(e) => setFirstName(e.target.value)}
               aria-invalid={!!erreurs.first_name}
-              className={`w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-800/30 focus:border-emerald-800 ${
-                erreurs.first_name ? "border-red-400" : "border-stone-300"
+              className={`w-full rounded-xl border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-mizan-primary/30 focus:border-mizan-primary-dark ${
+                erreurs.first_name ? "border-red-400" : "border-mizan-border"
               }`}
             />
             {erreurs.first_name && (
@@ -95,7 +95,7 @@ export function FormulaireInscription({
             )}
           </div>
           <div>
-            <label htmlFor="last_name" className="block text-sm font-medium text-stone-700 mb-1">
+            <label htmlFor="last_name" className="block text-sm font-medium text-mizan-ink mb-1">
               Nom
             </label>
             <input
@@ -105,8 +105,8 @@ export function FormulaireInscription({
               value={lastName}
               onChange={(e) => setLastName(e.target.value)}
               aria-invalid={!!erreurs.last_name}
-              className={`w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-800/30 focus:border-emerald-800 ${
-                erreurs.last_name ? "border-red-400" : "border-stone-300"
+              className={`w-full rounded-xl border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-mizan-primary/30 focus:border-mizan-primary-dark ${
+                erreurs.last_name ? "border-red-400" : "border-mizan-border"
               }`}
             />
             {erreurs.last_name && (
@@ -116,7 +116,7 @@ export function FormulaireInscription({
         </div>
       ) : (
         <div>
-          <label htmlFor="company_name" className="block text-sm font-medium text-stone-700 mb-1">
+          <label htmlFor="company_name" className="block text-sm font-medium text-mizan-ink mb-1">
             Nom de l&apos;entreprise
           </label>
           <input
@@ -126,8 +126,8 @@ export function FormulaireInscription({
             value={companyName}
             onChange={(e) => setCompanyName(e.target.value)}
             aria-invalid={!!erreurs.company_name}
-            className={`w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-800/30 focus:border-emerald-800 ${
-              erreurs.company_name ? "border-red-400" : "border-stone-300"
+            className={`w-full rounded-xl border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-mizan-primary/30 focus:border-mizan-primary-dark ${
+              erreurs.company_name ? "border-red-400" : "border-mizan-border"
             }`}
           />
           {erreurs.company_name && (
@@ -137,7 +137,7 @@ export function FormulaireInscription({
       )}
 
       <div>
-        <label htmlFor="email" className="block text-sm font-medium text-stone-700 mb-1">
+        <label htmlFor="email" className="block text-sm font-medium text-mizan-ink mb-1">
           Email
         </label>
         <input
@@ -148,8 +148,8 @@ export function FormulaireInscription({
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           aria-invalid={!!erreurs.email}
-          className={`w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-800/30 focus:border-emerald-800 ${
-            erreurs.email ? "border-red-400" : "border-stone-300"
+          className={`w-full rounded-xl border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-mizan-primary/30 focus:border-mizan-primary-dark ${
+            erreurs.email ? "border-red-400" : "border-mizan-border"
           }`}
         />
         {erreurs.email && <p className="mt-1 text-xs text-red-600">{erreurs.email}</p>}
@@ -178,9 +178,9 @@ export function FormulaireInscription({
         Créer mon compte
       </BoutonSoumission>
 
-      <p className="text-center text-sm text-stone-500">
+      <p className="text-center text-sm text-mizan-ink-soft">
         Déjà un compte ?{" "}
-        <Link href="/connexion" className="text-emerald-900 font-medium">
+        <Link href="/connexion" className="text-mizan-primary font-medium">
           Se connecter
         </Link>
       </p>

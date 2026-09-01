@@ -1,6 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { deconnexion } from "../../(auth)/actions";
 import { redirect } from "next/navigation";
+import { LogoMizan } from "@/components/LogoMizan";
 
 export default async function TableauDeBordEntreprise() {
   const supabase = await createClient();
@@ -16,22 +17,25 @@ export default async function TableauDeBordEntreprise() {
     .single();
 
   return (
-    <main className="min-h-screen bg-stone-50">
-      <header className="border-b border-stone-200 bg-white">
+    <main className="min-h-screen bg-mizan-paper">
+      <header className="border-b border-mizan-border/70 bg-white">
         <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-          <span className="text-lg font-semibold text-emerald-900">Mizan</span>
+          <span className="flex items-center gap-2 text-mizan-primary">
+            <LogoMizan className="h-6 w-6" />
+            <span className="font-serif-editorial text-lg tracking-tight">Mizan</span>
+          </span>
           <form action={deconnexion}>
-            <button className="text-sm text-stone-500 hover:text-stone-800">
+            <button className="text-sm text-mizan-ink-soft hover:text-mizan-ink transition">
               Déconnexion
             </button>
           </form>
         </div>
       </header>
       <div className="max-w-5xl mx-auto px-6 py-12">
-        <h1 className="text-2xl font-semibold text-stone-900">
+        <h1 className="font-serif-editorial text-3xl text-mizan-ink">
           Bonjour {profile?.company_name || ""} 👋
         </h1>
-        <p className="text-stone-500 mt-1">
+        <p className="text-mizan-ink-soft mt-1">
           Espace entreprise — compte : {profile?.account_type}
         </p>
       </div>

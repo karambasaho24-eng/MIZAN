@@ -1,26 +1,74 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #faf7f1;
+  --foreground: #16241f;
+
+  --mizan-ink: #16241f;
+  --mizan-ink-soft: #4a564f;
+  --mizan-primary: #0d3b2e;
+  --mizan-primary-dark: #082a21;
+  --mizan-primary-tint: #e7efe9;
+  --mizan-gold: #b5893c;
+  --mizan-gold-soft: #f3e8d3;
+  --mizan-paper: #faf7f1;
+  --mizan-surface: #ffffff;
+  --mizan-border: #e6ddcd;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --color-mizan-ink: var(--mizan-ink);
+  --color-mizan-primary: var(--mizan-primary);
+  --color-mizan-primary-dark: var(--mizan-primary-dark);
+  --color-mizan-gold: var(--mizan-gold);
+  --color-mizan-paper: var(--mizan-paper);
+  --color-mizan-border: var(--mizan-border);
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", ui-serif, Georgia, serif;
   --font-mono: ui-monospace, "Cascadia Code", monospace;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
+  font-feature-settings: "liga" 1, "kern" 1;
+}
+
+/* Grain subtil pour casser le plat "template IA" */
+.mizan-grain {
+  position: relative;
+}
+.mizan-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Révélation au scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

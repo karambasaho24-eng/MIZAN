@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { ChampMotDePasse } from "@/components/ChampMotDePasse";
+import { LogoMizan } from "@/components/LogoMizan";
 
 export default function ReinitialiserMotDePassePage() {
   const router = useRouter();
@@ -50,25 +51,24 @@ export default function ReinitialiserMotDePassePage() {
   }
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-emerald-50/40 via-stone-50 to-stone-50 flex items-center justify-center px-4 py-10 sm:py-16">
+    <main className="min-h-screen bg-mizan-paper flex items-center justify-center px-4 py-10 sm:py-16">
       <div className="w-full max-w-md">
-        <Link href="/" className="block text-center mb-8">
-          <span className="text-2xl font-semibold tracking-tight text-emerald-900">
-            Mizan
-          </span>
+        <Link href="/" className="flex items-center justify-center gap-2 mb-8 text-mizan-primary">
+          <LogoMizan className="h-7 w-7" />
+          <span className="font-serif-editorial text-xl tracking-tight">Mizan</span>
         </Link>
 
-        <div className="bg-white border border-stone-200 rounded-2xl shadow-sm shadow-stone-200/50 p-6 sm:p-8">
-          <h1 className="text-xl font-semibold text-stone-900 mb-1">
+        <div className="bg-white border border-mizan-border rounded-[1.75rem] shadow-sm shadow-mizan-ink/5 p-6 sm:p-8">
+          <h1 className="font-serif-editorial text-2xl text-mizan-ink mb-1">
             Nouveau mot de passe
           </h1>
 
           {!pret ? (
-            <p className="text-sm text-stone-500 mt-4">
+            <p className="text-sm text-mizan-ink-soft mt-4">
               Vérification du lien en cours…
             </p>
           ) : succes ? (
-            <p className="text-sm text-emerald-900 bg-emerald-50 border border-emerald-100 rounded-lg px-3 py-2 mt-4">
+            <p className="text-sm text-mizan-primary bg-mizan-primary-tint border border-mizan-primary/10 rounded-xl px-3 py-2 mt-4">
               Mot de passe mis à jour. Redirection…
             </p>
           ) : (
@@ -76,7 +76,7 @@ export default function ReinitialiserMotDePassePage() {
               {erreurs.global && (
                 <p
                   role="alert"
-                  className="text-sm text-red-600 bg-red-50 border border-red-100 rounded-lg px-3 py-2"
+                  className="text-sm text-red-600 bg-red-50 border border-red-100 rounded-xl px-3 py-2"
                 >
                   {erreurs.global}
                 </p>
@@ -103,7 +103,7 @@ export default function ReinitialiserMotDePassePage() {
               <button
                 type="submit"
                 disabled={chargement}
-                className="w-full bg-emerald-900 text-white rounded-lg py-2.5 text-sm font-medium hover:bg-emerald-800 transition disabled:opacity-60"
+                className="w-full bg-mizan-primary text-white rounded-xl py-2.5 text-sm font-medium hover:bg-mizan-primary-dark transition disabled:opacity-60"
               >
                 {chargement ? "Mise à jour…" : "Mettre à jour le mot de passe"}
               </button>

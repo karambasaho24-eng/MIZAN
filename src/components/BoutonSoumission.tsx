@@ -16,7 +16,7 @@ export function BoutonSoumission({
       type="submit"
       disabled={pending}
       aria-busy={pending}
-      className="w-full bg-emerald-900 text-white rounded-lg py-2.5 text-sm font-medium hover:bg-emerald-800 transition disabled:opacity-60 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2"
+      className="w-full bg-mizan-primary text-white rounded-xl py-2.5 text-sm font-medium hover:bg-mizan-primary-dark transition disabled:opacity-60 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2"
     >
       {pending && (
         <svg
